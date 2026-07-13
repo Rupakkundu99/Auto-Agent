@@ -1,0 +1,25 @@
+# Secrets & local config
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# App data
+data/
+logs/
+*.db
+*.sqlite3
+*.csv
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

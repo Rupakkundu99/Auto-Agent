@@ -1,0 +1,63 @@
+# =============================================================================
+# Task Automation Agent — non-secret configuration.
+# Switch LLM providers / models here. Secrets go in .env (see .env.example).
+# =============================================================================
+
+llm:
+  # Active provider: gemini | ollama | anthropic | openai | grok
+  provider: gemini
+
+  # Tried in order if the active provider fails (set [] to disable fallback).
+  fallback_order: [gemini, anthropic, openai]
+
+  gemini:
+    model: gemini-2.5-flash
+    temperature: 0.2
+
+  ollama:
+    model: llama3.1
+    base_url: http://localhost:11434
+    temperature: 0.2
+
+  anthropic:
+    model: claude-sonnet-4-6
+    temperature: 0.2
+
+  openai:
+    model: gpt-4o-mini
+    temperature: 0.2
+
+  grok:
+    model: grok-2-latest
+    base_url: https://api.x.ai/v1
+    temperature: 0.2
+
+email:
+  imap_host: imap.gmail.com
+  imap_port: 993
+  default_limit: 10
+  unread_only: true          # false = fetch most recent regardless of read state
+  mark_seen: false           # mark fetched messages as read on the server
+
+tasks:
+  # Where extracted tasks are pushed: todoist | notion | both | none
+  backend: todoist
+  default_priority: medium   # low | medium | high
+
+scraping:
+  headless: true
+  min_delay_seconds: 2.0     # respectful random delay range between actions
+  max_delay_seconds: 5.0
+  timeout_seconds: 30
+  max_content_chars: 16000   # page text truncation before sending to the LLM
+  user_agent: >-
+    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+    (KHTML, like Gecko) Chrome/124.0 Safari/537.36
+
+storage:
+  database_path: data/auto.db
+  csv_dir: data/exports
+
+logging:
+  level: INFO                # DEBUG | INFO | WARNING | ERROR
+  file: logs/auto.log

@@ -1,0 +1,22 @@
+# ---- Core ----
+typer>=0.12.0
+rich>=13.7.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.1
+requests>=2.32.0
+tenacity>=8.3.0
+
+# ---- LLM providers (Gemini is the default & required; others optional) ----
+google-genai>=0.3.0
+# Optional fallbacks — uncomment / install only what you use:
+anthropic>=0.34.0
+openai>=1.40.0          # also used for Grok (xAI OpenAI-compatible endpoint)
+# ollama is reached over plain HTTP (requests), no SDK required
+
+# ---- Web scraping ----
+playwright>=1.45.0
+
+# ---- Dashboard (optional) ----
+streamlit>=1.36.0
+pandas>=2.2.0
